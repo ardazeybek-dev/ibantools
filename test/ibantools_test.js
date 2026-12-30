@@ -267,6 +267,30 @@ describe('IBANTools', function() {
     it('with SM IBAN with a wrong account digit should return false', function() {
       return expect(iban.isValidIBAN('SM59U0322509800000000270101')).to.be.false;
     });
+    it('with valid MR IBAN should return true', function() {
+      return expect(iban.isValidIBAN('MR1300020001010000123456753')).to.be.true;
+    });
+    it('with MR IBAN with a wrong national check digit should return false', function() {
+      return expect(iban.isValidIBAN('MR2900020001010000123456853')).to.be.false;
+    });
+    it('with valid TN IBAN should return true', function() {
+      return expect(iban.isValidIBAN('TN5910006035183598478831')).to.be.true;
+    });
+    it('with TN IBAN with a wrong national check digit should return false', function() {
+      return expect(iban.isValidIBAN('TN7510006035183598478931')).to.be.false;
+    });
+    it('with valid TL IBAN should return true', function() {
+      return expect(iban.isValidIBAN('TL380080012345678910157')).to.be.true;
+    });
+    it('with TL IBAN with a wrong national check digit should return false', function() {
+      return expect(iban.isValidIBAN('TL540080012345678910257')).to.be.false;
+    });
+    it('with valid XK IBAN should return true', function() {
+      return expect(iban.isValidIBAN('XK051212012345678906')).to.be.true;
+    });
+    it('with XK IBAN with a wrong national check digit should return false', function() {
+      return expect(iban.isValidIBAN('XK551212012345678006')).to.be.false;
+    });
     it('with a Czech IBAN whose prefix is not divisible by 11 should return false', function() {
       return expect(iban.isValidIBAN('CZ8008000000612000145399')).to.be.false;
     });
